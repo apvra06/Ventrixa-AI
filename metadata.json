@@ -1,0 +1,8 @@
+{
+  "name": "Ventrixa AI",
+  "description": "Premium ATS Resume Analyzer powered by Gemini AI. Get instant ATS scores, keywords analysis, section reviews, skill gap detection, and AI resume rewriting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

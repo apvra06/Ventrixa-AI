@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User account settings and customized resume statistics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Authentication UID."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User profile name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User avatar image link."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user account was first created."
+        }
+      },
+      "required": ["userId", "email", "displayName"]
+    },
+    "HistoryItem": {
+      "title": "History Item",
+      "description": "A single resume scan report with ATS metrics and keyword suggestions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique ID for the history item scan."
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the owner candidate."
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Name of the uploaded resume file."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp representing when the scanning process ran."
+        },
+        "atsScore": {
+          "type": "number",
+          "description": "Overall compiled ATS performance score."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Optional title of target job specs matched."
+        },
+        "analysisResult": {
+          "type": "object",
+          "description": "The full detailed schema containing all score segments, roadmap items, coaches, and heatmaps."
+        }
+      },
+      "required": ["id", "userId", "fileName", "timestamp", "atsScore", "analysisResult"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual candidate profiles containing account identifiers."
+    },
+    "users/{userId}/scans/{scanId}": {
+      "schema": "HistoryItem",
+      "description": "Historically archived ATS scans authored by the user."
+    }
+  }
+}
